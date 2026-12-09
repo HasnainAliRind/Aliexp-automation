@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AliExpress to Fruugo Feed</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>AliExpress <span>&rarr;</span> Fruugo feed <small>V1 proof of concept</small></h1>
+      <div id="conn" class="conn" role="status">Checking connection&hellip;</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="card" aria-labelledby="h-search">
+      <h2 id="h-search">1. Search AliExpress</h2>
+      <form id="searchForm" class="row">
+        <input id="keyword" type="search" placeholder="Keyword, e.g. phone stand" maxlength="200" required aria-label="Search keyword">
+        <button id="searchBtn" type="submit" class="primary">Search</button>
+      </form>
+      <details class="adv">
+        <summary>Filters</summary>
+        <div class="grid">
+          <label>Min price <input id="minPrice" type="number" min="0" step="0.01"></label>
+          <label>Max price <input id="maxPrice" type="number" min="0" step="0.01"></label>
+          <label>Ship from (country code) <input id="shipFrom" maxlength="2" placeholder="e.g. CN"></label>
+          <label>Results per page <input id="pageSize" type="number" min="1" max="50" value="20"></label>
+        </div>
+      </details>
+      <div id="searchLoading" class="loading" hidden><span class="spinner"></span> Searching&hellip;</div>
+      <div id="searchError" class="error" hidden></div>
+    </section>
+
+    <section id="resultsSection" class="card" hidden aria-labelledby="h-results">
+      <div class="head">
+        <h2 id="h-results">2. Select products</h2>
+        <div><span id="selCount">0</span> / <span id="selMax">10</span> selected</div>
+      </div>
+      <div id="results" class="products"></div>
+
+      <h3>Pricing</h3>
+      <p class="hint">Fruugo price = (AliExpress cost + shipping buffer) &times; (1 + markup%). No currency conversion is performed; prices must already be in <b id="curLabel"></b>.</p>
+      <div class="grid">
+        <label>Markup % <input id="markup" type="number" min="0" max="1000" step="0.1"></label>
+        <label>Shipping buffer <input id="buffer" type="number" min="0" step="0.01"></label>
+      </div>
+      <label class="check"><input id="includeIncomplete" type="checkbox"> Include entries that need attention in the XML (marks the feed as a draft)</label>
+      <div class="row end">
+        <button id="processBtn" class="primary" disabled>Process Selected Products</button>
+      </div>
+    </section>
+
+    <section id="progressSection" class="card" hidden aria-labelledby="h-progress">
+      <h2 id="h-progress">3. Processing</h2>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="barFill"></div></div>
+      <div id="pct" class="pct">0%</div>
+      <ol id="stages" class="stages"></ol>
+      <div id="jobError" class="error" hidden></div>
+    </section>
+
+    <section id="finalSection" class="card" hidden aria-labelledby="h-final">
+      <h2 id="h-final">4. Results</h2>
+      <div id="stats" class="stats"></div>
+      <p id="notice" class="hint"></p>
+      <div id="missing"></div>
+      <p id="provisional" class="banner" hidden></p>
+      <div class="row">
+        <a id="dlBtn" class="btn primary" href="#" hidden>Download XML</a>
+        <a id="csvBtn" class="btn" href="#" hidden>Download CSV</a>
+        <button id="viewBtn" hidden>View XML</button>
+        <a id="repBtn" class="btn" href="#" hidden>Download report (JSON)</a>
+      </div>
+      <pre id="xmlView" class="xml" hidden></pre>
+      <h3>Product processing report</h3>
+      <div id="report"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

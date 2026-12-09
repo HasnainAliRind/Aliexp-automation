@@ -1,0 +1,21 @@
+{
+  "name": "aliexpress-fruugo-v1",
+  "version": "1.0.0",
+  "description": "V1 proof of concept: search AliExpress products, normalize them, and generate a Fruugo-compatible XML product feed.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/basic.test.js",
+    "test:live": "node --test tests/live.test.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "license": "UNLICENSED"
+}
